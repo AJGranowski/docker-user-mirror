@@ -62,7 +62,7 @@ container_create() {
                 if [ "$arg" = "$service" ]; then
                     unset create_all_containers
                     $COMPOSE_ENGINE --progress quiet $compose_configuration_files create "$service" >/dev/null
-                    $COMPOSE_ENGINE ps -a --format "{{if eq .Service \"$service\"}}{{.ID}}{{end}}"
+                    $COMPOSE_ENGINE $compose_configuration_files ps -a --format "{{if eq .Service \"$service\"}}{{.ID}}{{end}}"
 
                     if [ "$is_run_command" = true ]; then
                         exit_loop=true
